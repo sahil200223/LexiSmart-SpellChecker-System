@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}LexiSmart{% endblock %}</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body data-page="{{ request.endpoint }}">
+
+    <!-- Premium Loader -->
+    <div id="appLoader" class="app-loader">
+        <div class="loader-card">
+            <div class="loader-logo">⌘</div>
+            <h2>LexiSmart</h2>
+            <p>Initializing Trie Engine...</p>
+            <div class="loader-line">
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Animation -->
+    <div class="bg-glow glow-one"></div>
+    <div class="bg-glow glow-two"></div>
+    <div class="bg-glow glow-three"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            <span class="logo-icon">⌘</span>
+            <span>LexiSmart</span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">
+                Home
+            </a>
+
+            <a href="{{ url_for('checker') }}" class="{% if request.endpoint == 'checker' %}active{% endif %}">
+                Word Checker
+            </a>
+
+            <a href="{{ url_for('sentence') }}" class="{% if request.endpoint == 'sentence' %}active{% endif %}">
+                Sentence
+            </a>
+
+            <a href="{{ url_for('autocomplete') }}" class="{% if request.endpoint == 'autocomplete' %}active{% endif %}">
+                Autocomplete
+            </a>
+
+            <a href="{{ url_for('add_word') }}" class="{% if request.endpoint == 'add_word' %}active{% endif %}">
+                Add Word
+            </a>
+
+            <a href="{{ url_for('history') }}" class="{% if request.endpoint == 'history' %}active{% endif %}">
+                History
+            </a>
+
+            <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">
+                About
+            </a>
+        </div>
+
+        <div class="nav-actions">
+            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+                🌗
+            </button>
+
+            <button class="menu-toggle" onclick="toggleMenu()" title="Menu">
+                ☰
+            </button>
+        </div>
+
+    </nav>
+
+    <!-- Main Content -->
+    <main class="page-wrapper">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="premium-footer">
+        <div>
+            <h3>LexiSmart</h3>
+            <p>Smart Spell Checker and Word Suggestion System Using Trie Data Structure</p>
+        </div>
+
+        <div class="footer-tags">
+            <span>Flask</span>
+            <span>C Language</span>
+            <span>Trie</span>
+            <span>SQLite</span>
+        </div>
+    </footer>
+
+    <!-- Main JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

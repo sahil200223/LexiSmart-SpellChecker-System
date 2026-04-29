@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Word Checker | LexiSmart{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+    <div class="page-card">
+
+        <div class="page-heading">
+            <span class="mini-badge">Trie Search</span>
+            <h1>Word Spell Checker</h1>
+            <p>
+                Enter a word and LexiSmart will check whether it exists in the dictionary.
+                If the word is incorrect, it will suggest the closest correct spellings.
+            </p>
+        </div>
+
+        <div class="input-box">
+            <input type="text" id="wordInput" placeholder="Example: computr">
+            <button onclick="checkWord()">Check Word</button>
+        </div>
+
+        <div id="wordResult" class="result-box hidden"></div>
+
+        <div class="logic-box">
+            <h3>How this works?</h3>
+            <p>
+                The word is sent from the browser to Flask. Flask calls the C program.
+                The C program loads dictionary words into a Trie and searches the word.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

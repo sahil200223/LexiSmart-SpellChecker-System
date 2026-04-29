@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Add Word | LexiSmart{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+    <div class="page-card">
+
+        <div class="page-heading">
+            <span class="mini-badge">Dictionary Management</span>
+            <h1>Custom Dictionary</h1>
+            <p>
+                Add new words to the dictionary. After adding, LexiSmart will treat that word as correct.
+            </p>
+        </div>
+
+        <div class="input-box">
+            <input type="text" id="addWordInput" placeholder="Example: cybersecurity">
+            <button onclick="addNewWord()">Add Word</button>
+        </div>
+
+        <div id="addWordResult" class="result-box hidden"></div>
+
+        <div class="logic-box">
+            <h3>File Handling in C</h3>
+            <p>
+                This feature appends the new word into dictionary.txt using the C engine.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

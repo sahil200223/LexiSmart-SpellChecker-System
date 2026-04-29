@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+
+{% block title %}Project Documentation | LexiSmart{% endblock %}
+
+{% block content %}
+
+<section class="documentation-section">
+
+    <div class="doc-hero-card">
+        <span class="mini-badge">Project Documentation</span>
+
+        <h1>LexiSmart</h1>
+
+        <h2>Smart Spell Checker and Word Suggestion System Using Trie Data Structure</h2>
+
+        <p>
+            LexiSmart is a web-based intelligent spell checker system that uses the Trie data structure
+            to perform fast word searching, prefix-based autocomplete, spelling suggestions, sentence analysis,
+            dictionary management, SQLite history tracking, analytics dashboard, and CSV report export.
+        </p>
+
+        <div class="doc-hero-actions">
+            <a href="{{ url_for('checker') }}" class="btn primary-btn">Try Word Checker</a>
+            <a href="{{ url_for('dashboard') }}" class="btn secondary-btn">View Dashboard</a>
+        </div>
+    </div>
+
+
+    <div class="doc-grid">
+
+        <div class="doc-card">
+            <h2>Problem Statement</h2>
+            <p>
+                Many users make spelling mistakes while typing words or sentences. A normal dictionary search
+                can only tell whether a word exists or not, but it does not provide fast prefix searching,
+                intelligent suggestions, or activity analysis. This project solves that problem by using
+                Trie-based word storage and search operations.
+            </p>
+        </div>
+
+        <div class="doc-card">
+            <h2>Project Objective</h2>
+            <ul>
+                <li>To implement a Trie data structure for dictionary-based word searching.</li>
+                <li>To check whether a word is correct or incorrect.</li>
+                <li>To suggest correct words for misspelled input.</li>
+                <li>To provide autocomplete suggestions using prefix matching.</li>
+                <li>To analyze full sentences word by word.</li>
+                <li>To maintain history and analytics using SQLite database.</li>
+            </ul>
+        </div>
+
+    </div>
+
+
+    <div class="doc-card full-doc-card">
+        <h2>Technology Stack</h2>
+
+        <div class="tech-stack-grid">
+            <div class="tech-card">
+                <span>🌐</span>
+                <h3>Frontend</h3>
+                <p>HTML, CSS, JavaScript</p>
+            </div>
+
+            <div class="tech-card">
+                <span>🐍</span>
+                <h3>Backend</h3>
+                <p>Python Flask</p>
+            </div>
+
+            <div class="tech-card">
+                <span>⚙️</span>
+                <h3>DSA Engine</h3>
+                <p>C Language</p>
+            </div>
+
+            <div class="tech-card">
+                <span>🌳</span>
+                <h3>Data Structure</h3>
+                <p>Trie</p>
+            </div>
+
+            <div class="tech-card">
+                <span>🗄️</span>
+                <h3>Database</h3>
+                <p>SQLite</p>
+            </div>
+
+            <div class="tech-card">
+                <span>📊</span>
+                <h3>Charts</h3>
+                <p>Chart.js</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="doc-card full-doc-card">
+        <h2>System Architecture</h2>
+
+        <div class="architecture-flow">
+            <div class="flow-box">User Interface</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box">Flask Routes</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box">C Trie Engine</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box">Dictionary File</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box">SQLite History</div>
+        </div>
+
+        <p>
+            The user interacts with the frontend. JavaScript sends requests to Flask APIs.
+            Flask calls the compiled C program using subprocess. The C program loads dictionary words
+            into a Trie and performs operations such as search, suggestion, autocomplete, and add word.
+            The result is returned to Flask, displayed on the frontend, and saved in SQLite history.
+        </p>
+    </div>
+
+
+    <div class="doc-card full-doc-card">
+        <h2>Why Trie Data Structure?</h2>
+
+        <p>
+            Trie is a tree-based data structure used to store strings efficiently. Each node represents
+            one character of a word. Words sharing the same prefix also share the same path in the Trie.
+            This makes Trie very useful for spell checkers, dictionaries, autocomplete systems, and prefix search.
+        </p>
+
+        <div class="trie-example-box">
+            <h3>Example Trie Words</h3>
+            <p>Words: <strong>car, cat, call, code, computer</strong></p>
+
+            <pre><code>root
+ ├── c
+ │   ├── a
+ │   │   ├── r  → car
+ │   │   ├── t  → cat
+ │   │   └── l
+ │   │       └── l → call
+ │   └── o
+ │       └── d
+ │           └── e → code</code></pre>
+        </div>
+    </div>
+
+
+    <div class="doc-card full-doc-card">
+        <h2>Core Algorithms Used</h2>
+
+        <div class="algorithm-grid">
+
+            <div class="algorithm-card">
+                <h3>1. Insert Word in Trie</h3>
+                <p>
+                    Each character of the word is inserted as a node. At the end of the word,
+                    the final node is marked as an end-of-word node.
+                </p>
+
+                <pre><code>Start from root
+For each character in word:
+    Find character index
+    If child node does not exist:
+        Create new node
+    Move to child node
+Mark last node as end of word</code></pre>
+            </div>
+
+            <div class="algorithm-card">
+                <h3>2. Search Word in Trie</h3>
+                <p>
+                    The system checks each character of the input word. If all characters exist and
+                    the last node is marked as end-of-word, the word is correct.
+                </p>
+
+                <pre><code>Start from root
+For each character in word:
+    Find character index
+    If child node does not exist:
+        Return incorrect
+    Move to child node
+If final node is end of word:
+    Return correct
+Else:
+    Return incorrect</code></pre>
+            </div>
+
+            <div class="algorithm-card">
+                <h3>3. Autocomplete</h3>
+                <p>
+                    The system first reaches the node where the prefix ends. Then it collects all words
+                    below that node.
+                </p>
+
+                <pre><code>Search prefix in Trie
+If prefix node is not found:
+    Return no matches
+Else:
+    Traverse all child nodes
+    Collect words ending at end-of-word nodes
+Return autocomplete list</code></pre>
+            </div>
+
+            <div class="algorithm-card">
+                <h3>4. Spelling Suggestion</h3>
+                <p>
+                    If the word is incorrect, the system compares it with dictionary words using
+                    edit distance and returns the closest matching words.
+                </p>
+
+                <pre><code>For each dictionary word:
+    Calculate edit distance
+    If distance is within allowed range:
+        Add to suggestion list
+Sort suggestions by distance
+Return top suggestions</code></pre>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="doc-card full-doc-card">
+        <h2>Time and Space Complexity</h2>
+
+        <div class="complexity-table-wrapper">
+            <table class="complexity-table">
+                <thead>
+                    <tr>
+                        <th>Operation</th>
+                        <th>Time Complexity</th>
+                        <th>Explanation</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Insert Word</td>
+                        <td>O(L)</td>
+                        <td>L is the length of the word. Each character is inserted once.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Search Word</td>
+                        <td>O(L)</td>
+                        <td>The Trie checks each character of the word once.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Autocomplete</td>
+                        <td>O(P + N)</td>
+                        <td>P is prefix length and N is number of characters in matching words.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Suggestion Generation</td>
+                        <td>O(W × L × M)</td>
+                        <td>W is dictionary word count. L and M are lengths of input and dictionary words.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Add Word</td>
+                        <td>O(L)</td>
+                        <td>The new word is checked and appended to the dictionary.</td>
+                    </tr>
+
+                    <tr>
+                        <td>History Save</td>
+                        <td>O(1)</td>
+                        <td>SQLite inserts one activity record into the database.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="complexity-note">
+            <strong>Space Complexity:</strong>
+            Trie space complexity is O(N × L), where N is the number of words and L is the average word length.
+        </div>
+    </div>
+
+
+    <div class="doc-grid">
+
+        <div class="doc-card">
+            <h2>Current Functionalities</h2>
+
+            <ul>
+                <li>Word spell checking</li>
+                <li>Incorrect word suggestions</li>
+                <li>Autocomplete using prefix search</li>
+                <li>Sentence spell checking</li>
+                <li>Custom dictionary word addition</li>
+                <li>SQLite search history</li>
+                <li>Analytics dashboard</li>
+                <li>CSV report export</li>
+                <li>Theme toggle and responsive UI</li>
+            </ul>
+        </div>
+
+        <div class="doc-card">
+            <h2>Real-World Applications</h2>
+
+            <ul>
+                <li>Spell checker systems</li>
+                <li>Search engine autocomplete</li>
+                <li>Keyboard word prediction</li>
+                <li>Text editors and IDEs</li>
+                <li>Dictionary applications</li>
+                <li>Grammar and writing assistant tools</li>
+                <li>Educational learning platforms</li>
+            </ul>
+        </div>
+
+    </div>
+
+
+    <div class="doc-card full-doc-card">
+        <h2>Viva Explanation</h2>
+
+        <div class="viva-box">
+            <p>
+                “My project is LexiSmart, a smart spell checker and word suggestion system.
+                The main data structure used in this project is Trie. The Trie stores dictionary words
+                character by character, which makes word searching and prefix searching efficient.
+                The frontend is built using HTML, CSS, and JavaScript. Flask is used as the backend.
+                The core DSA logic is written in C language. Flask calls the compiled C program using
+                subprocess and returns the result to the webpage. SQLite is used to save search history
+                and generate dashboard analytics.”
+            </p>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

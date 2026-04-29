@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Sentence Checker | LexiSmart{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+    <div class="page-card">
+
+        <div class="page-heading">
+            <span class="mini-badge">Sentence Analysis</span>
+            <h1>Sentence Spell Checker</h1>
+
+            <p>
+                Enter a complete sentence and LexiSmart will analyze every word using the
+                Trie-based C engine. Incorrect words will be highlighted with smart suggestions.
+            </p>
+        </div>
+
+        <textarea id="sentenceInput" placeholder="Example: I am lerning computr scince"></textarea>
+
+        <button class="full-btn" onclick="checkSentence()">Analyze Sentence</button>
+
+        <div id="sentenceResult" class="result-box hidden"></div>
+
+        <div class="logic-box">
+            <h3>How Sentence Checking Works?</h3>
+            <p>
+                Flask extracts each word from the sentence and sends every word to the C Trie engine.
+                Correct words are marked as valid, while incorrect words are passed through the
+                suggestion system using edit distance logic.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

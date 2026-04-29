@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}LexiSmart | Home{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <div class="badge">DSA Powered Web Project</div>
+
+        <h1>
+            Smart Spell Checker <br>
+            Using <span>Trie Data Structure</span>
+        </h1>
+
+        <p>
+            LexiSmart is an intelligent web-based spelling and word assistant system.
+            It checks words, suggests corrections, supports autocomplete, analyzes sentences,
+            and stores search history using a powerful Trie-based DSA engine.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('checker') }}" class="btn primary-btn">Start Checking</a>
+            <a href="{{ url_for('about') }}" class="btn secondary-btn">View Project Logic</a>
+        </div>
+
+    </div>
+
+    <div class="hero-card">
+        <div class="terminal-header">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="terminal-body">
+            <p><span class="green">lexismart@trie:</span> loading dictionary...</p>
+            <p><span class="blue">Trie Engine:</span> initialized successfully</p>
+            <p><span class="yellow">Input:</span> computr</p>
+            <p><span class="red">Status:</span> Incorrect spelling detected</p>
+            <p><span class="green">Suggestion:</span> computer</p>
+        </div>
+    </div>
+
+</section>
+
+
+<section class="features-section">
+
+    <h2>Project Features</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Word Spell Checker</h3>
+            <p>Checks whether a word exists in the dictionary using Trie search.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💡</div>
+            <h3>Smart Suggestions</h3>
+            <p>Suggests correct words when the user enters incorrect spelling.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Autocomplete</h3>
+            <p>Uses prefix matching to show words while the user types.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Sentence Checker</h3>
+            <p>Checks multiple words from a sentence and highlights mistakes.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Custom Dictionary</h3>
+            <p>Allows adding new words to the dictionary for future checks.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Analytics Dashboard</h3>
+            <p>Displays total searches, correct words, incorrect words, and history.</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

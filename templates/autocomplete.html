@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Autocomplete | LexiSmart{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+    <div class="page-card">
+
+        <div class="page-heading">
+            <span class="mini-badge">Prefix Search</span>
+            <h1>Autocomplete System</h1>
+            <p>
+                Type a prefix and LexiSmart will show matching words using Trie prefix traversal.
+            </p>
+        </div>
+
+        <div class="input-box">
+            <input type="text" id="prefixInput" placeholder="Example: pro">
+            <button onclick="findAutocomplete()">Find Words</button>
+        </div>
+
+        <div id="autocompleteResult" class="result-box hidden"></div>
+
+        <div class="logic-box">
+            <h3>Trie Advantage</h3>
+            <p>
+                Trie makes prefix searching fast because words with the same starting letters
+                are stored under the same branch.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

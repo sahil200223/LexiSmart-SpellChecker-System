@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | LexiSmart{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="dashboard-header">
+        <div>
+            <span class="mini-badge">Live Analytics</span>
+            <h1>LexiSmart Dashboard</h1>
+            <p>
+                Monitor spell checks, sentence analysis, dictionary growth, and Trie-powered activity analytics.
+            </p>
+        </div>
+
+        <div class="dashboard-actions">
+            <a href="{{ url_for('history') }}" class="btn secondary-btn">View Full History</a>
+            <a href="{{ url_for('export_history') }}" class="export-btn">⬇ Export Report</a>
+        </div>    
+    </div>
+
+    <div class="dashboard-stats-grid">
+
+        <div class="dashboard-stat-card">
+            <div class="stat-icon">📊</div>
+            <h2>{{ dashboard.total_activities }}</h2>
+            <p>Total Activities</p>
+        </div>
+
+        <div class="dashboard-stat-card">
+            <div class="stat-icon">📚</div>
+            <h2>{{ dashboard.dictionary_words }}</h2>
+            <p>Dictionary Words</p>
+        </div>
+
+        <div class="dashboard-stat-card">
+            <div class="stat-icon">🔍</div>
+            <h2>{{ dashboard.word_checks }}</h2>
+            <p>Word Checks</p>
+        </div>
+
+        <div class="dashboard-stat-card">
+            <div class="stat-icon">📝</div>
+            <h2>{{ dashboard.sentence_checks }}</h2>
+            <p>Sentence Checks</p>
+        </div>
+
+    </div>
+
+    <div class="dashboard-mini-grid">
+
+        <div class="mini-stat-card success-mini">
+            <h3>{{ dashboard.correct_count }}</h3>
+            <p>Correct Records</p>
+        </div>
+
+        <div class="mini-stat-card error-mini">
+            <h3>{{ dashboard.incorrect_count }}</h3>
+            <p>Incorrect Records</p>
+        </div>
+
+        <div class="mini-stat-card info-mini">
+            <h3>{{ dashboard.autocomplete_searches }}</h3>
+            <p>Autocomplete Searches</p>
+        </div>
+
+        <div class="mini-stat-card warning-mini">
+            <h3>{{ dashboard.dictionary_updates }}</h3>
+            <p>Dictionary Updates</p>
+        </div>
+
+    </div>
+
+    <div class="chart-grid">
+
+        <div class="chart-card">
+            <div class="chart-heading">
+                <h2>Correct vs Incorrect</h2>
+                <p>Shows how many spelling activities were correct or incorrect.</p>
+            </div>
+
+            {% if dashboard.correct_count == 0 and dashboard.incorrect_count == 0 %}
+                <div class="empty-chart-box">
+                    <p>No word or sentence checks yet.</p>
+                </div>
+            {% else %}
+                <canvas id="statusChart"></canvas>
+            {% endif %}
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-heading">
+                <h2>Activity Breakdown</h2>
+                <p>Shows how users are interacting with the system.</p>
+            </div>
+
+            {% if dashboard.total_activities == 0 %}
+                <div class="empty-chart-box">
+                    <p>No activity data available yet.</p>
+                </div>
+            {% else %}
+                <canvas id="activityChart"></canvas>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="dashboard-table-card">
+
+        <div class="chart-heading">
+            <h2>Recent Activities</h2>
+            <p>Latest saved records from SQLite history database.</p>
+        </div>
+
+        {% if dashboard.recent_records %}
+
+        <div class="history-table-wrapper">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Input</th>
+                        <th>Status</th>
+                        <th>Details</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in dashboard.recent_records %}
+                    <tr>
+                        <td>
+                            <span class="type-pill">{{ record.input_type }}</span>
+                        </td>
+
+                        <td class="input-text-cell">
+                            {{ record.input_text }}
+                        </td>
+
+                        <td>
+                            {% if record.status == "correct" %}
+                                <span class="history-status success-status">Correct</span>
+                            {% elif record.status == "incorrect" %}
+                                <span class="history-status error-status">Incorrect</span>
+                            {% elif record.status == "added" %}
+                                <span class="history-status success-status">Added</span>
+                            {% elif record.status == "exists" %}
+                                <span class="history-status warning-status">Exists</span>
+                            {% else %}
+                                <span class="history-status info-status">{{ record.status }}</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if record.input_type == "sentence" %}
+                                Total: {{ record.total_words }},
+                                Correct: {{ record.correct_count }},
+                                Incorrect: {{ record.incorrect_count }}
+                            {% else %}
+                                {{ record.message }}
+                            {% endif %}
+                        </td>
+
+                        <td>{{ record.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty-history-box">
+            <h3>No Activity Yet</h3>
+            <p>Start checking words or sentences to generate dashboard analytics.</p>
+            <a href="{{ url_for('checker') }}" class="btn primary-btn">Start Checking</a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+<!-- JSON data is placed here to avoid VS Code JavaScript errors -->
+<script id="statusChartData" type="application/json">
+    {{ dashboard.status_chart | tojson | safe }}
+</script>
+
+<script id="activityChartData" type="application/json">
+    {{ dashboard.activity_chart | tojson | safe }}
+</script>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const statusDataElement = document.getElementById("statusChartData");
+        const activityDataElement = document.getElementById("activityChartData");
+
+        const statusChartData = JSON.parse(statusDataElement.textContent);
+        const activityChartData = JSON.parse(activityDataElement.textContent);
+
+        const chartTextColor = "#cbd5e1";
+        const chartGridColor = "rgba(255, 255, 255, 0.08)";
+
+        const statusCanvas = document.getElementById("statusChart");
+
+        if (statusCanvas) {
+            new Chart(statusCanvas, {
+                type: "doughnut",
+                data: {
+                    labels: statusChartData.labels,
+                    datasets: [
+                        {
+                            data: statusChartData.values,
+                            backgroundColor: [
+                                "rgba(34, 197, 94, 0.75)",
+                                "rgba(239, 68, 68, 0.75)"
+                            ],
+                            borderColor: [
+                                "rgba(34, 197, 94, 1)",
+                                "rgba(239, 68, 68, 1)"
+                            ],
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: chartTextColor
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        const activityCanvas = document.getElementById("activityChart");
+
+        if (activityCanvas) {
+            new Chart(activityCanvas, {
+                type: "bar",
+                data: {
+                    labels: activityChartData.labels,
+                    datasets: [
+                        {
+                            label: "Activities",
+                            data: activityChartData.values,
+                            backgroundColor: "rgba(56, 189, 248, 0.65)",
+                            borderColor: "rgba(56, 189, 248, 1)",
+                            borderWidth: 1,
+                            borderRadius: 10
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            ticks: {
+                                color: chartTextColor
+                            },
+                            grid: {
+                                color: chartGridColor
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: chartTextColor,
+                                precision: 0
+                            },
+                            grid: {
+                                color: chartGridColor
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: chartTextColor
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    });
+</script>
+
+{% endblock %}

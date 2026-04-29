@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}History | LexiSmart{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+    <div class="page-card history-page-card">
+
+        <div class="page-heading history-heading">
+            <div>
+                <span class="mini-badge">SQLite Database</span>
+                <h1>Search History</h1>
+                <p>
+                    Every word check, sentence analysis, autocomplete search, and dictionary update
+                    is saved here using SQLite database.
+                </p>
+            </div>
+
+            <div class="history-actions">
+                <a href="{{ url_for('export_history') }}" class="export-btn">
+                    ⬇ Export CSV
+                </a>
+
+            <form action="{{ url_for('clear_history') }}" method="POST" onsubmit="return confirm('Are you sure you want to clear all history?');">
+                <button type="submit" class="danger-btn">Clear History</button>
+            </form>
+        </div>
+    </div>    
+
+        <div class="history-stats-grid">
+            <div class="history-stat-card">
+                <h2>{{ stats.total_checks }}</h2>
+                <p>Total Activities</p>
+            </div>
+
+            <div class="history-stat-card">
+                <h2>{{ stats.correct_records }}</h2>
+                <p>Correct Records</p>
+            </div>
+
+            <div class="history-stat-card">
+                <h2>{{ stats.incorrect_records }}</h2>
+                <p>Incorrect Records</p>
+            </div>
+
+            <div class="history-stat-card">
+                <h2>{{ stats.sentence_records }}</h2>
+                <p>Sentences Checked</p>
+            </div>
+        </div>
+
+        {% if records %}
+
+        <div class="history-table-wrapper">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Type</th>
+                        <th>Input</th>
+                        <th>Status</th>
+                        <th>Details</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record.id }}</td>
+
+                        <td>
+                            <span class="type-pill">{{ record.input_type }}</span>
+                        </td>
+
+                        <td class="input-text-cell">
+                            {{ record.input_text }}
+                        </td>
+
+                        <td>
+                            {% if record.status == "correct" %}
+                                <span class="history-status success-status">Correct</span>
+                            {% elif record.status == "incorrect" %}
+                                <span class="history-status error-status">Incorrect</span>
+                            {% elif record.status == "added" %}
+                                <span class="history-status success-status">Added</span>
+                            {% elif record.status == "exists" %}
+                                <span class="history-status warning-status">Exists</span>
+                            {% else %}
+                                <span class="history-status info-status">{{ record.status }}</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if record.input_type == "sentence" %}
+                                <span>Total: {{ record.total_words }}</span><br>
+                                <span>Correct: {{ record.correct_count }}</span><br>
+                                <span>Incorrect: {{ record.incorrect_count }}</span>
+                            {% else %}
+                                {{ record.message }}
+                            {% endif %}
+                        </td>
+
+                        <td>{{ record.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty-history-box">
+            <h3>No History Found</h3>
+            <p>
+                Start checking words or sentences and your activity will appear here.
+            </p>
+            <a href="{{ url_for('checker') }}" class="btn primary-btn">Check First Word</a>
+        </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}
